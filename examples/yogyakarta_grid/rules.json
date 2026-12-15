@@ -1,0 +1,50 @@
+{
+  "name": "20 kV distribution network QA - Yogyakarta demo",
+  "expected_wkid": 32749,
+  "layers": {
+    "poles": {
+      "geometry_type": "point",
+      "required_fields": ["asset_id", "status", "material", "install_year"],
+      "unique_fields": ["asset_id"],
+      "domains": {
+        "status": ["In Service", "Planned", "Abandoned"],
+        "material": ["Beton", "Besi", "Kayu"]
+      },
+      "ranges": {
+        "height_m": {"min": 7, "max": 20},
+        "install_year": {"min": 1970, "max": 2026}
+      },
+      "patterns": {"asset_id": "TG-\\d{5}"},
+      "geometry": {"check_empty": true, "duplicate_tolerance": 0.5},
+      "extent": [429900, 9136900, 430800, 9137900]
+    },
+    "transformers": {
+      "geometry_type": "point",
+      "required_fields": ["asset_id", "capacity_kva", "status"],
+      "unique_fields": ["asset_id"],
+      "domains": {
+        "capacity_kva": [25, 50, 100, 160, 200, 250, 400, 630],
+        "status": ["In Service", "Planned", "Abandoned"]
+      },
+      "ranges": {"install_year": {"min": 1970, "max": 2026}},
+      "patterns": {"asset_id": "TRF-\\d{4}"},
+      "geometry": {"check_empty": true, "duplicate_tolerance": 0.5},
+      "extent": [429900, 9136900, 430800, 9137900],
+      "connectivity": [{"to_layers": ["poles"], "tolerance": 2.0}]
+    },
+    "mv_lines": {
+      "geometry_type": "line",
+      "required_fields": ["asset_id", "voltage_kv", "conductor", "status"],
+      "unique_fields": ["asset_id"],
+      "domains": {
+        "conductor": ["AAAC 70", "AAAC 150", "AAAC 240"],
+        "status": ["In Service", "Planned", "Abandoned"]
+      },
+      "ranges": {"voltage_kv": {"min": 6, "max": 24}},
+      "patterns": {"asset_id": "SUTM-\\d{3}"},
+      "geometry": {"check_empty": true, "self_intersection": true, "min_length": 1.0, "duplicate_tolerance": 0.5},
+      "extent": [429900, 9136900, 430800, 9137900],
+      "connectivity": [{"to_layers": ["poles"], "tolerance": 1.0, "ends": "both"}]
+    }
+  }
+}

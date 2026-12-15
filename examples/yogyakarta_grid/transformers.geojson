@@ -1,0 +1,284 @@
+{
+ "type": "FeatureCollection",
+ "name": "transformers",
+ "crs": {
+  "type": "name",
+  "properties": {
+   "name": "urn:ogc:def:crs:EPSG::32749"
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "id": 1,
+   "properties": {
+    "asset_id": "TRF-0001",
+    "capacity_kva": 100,
+    "status": "In Service",
+    "install_year": 2010
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430080.622,
+     9136999.012
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 2,
+   "properties": {
+    "asset_id": "TRF-0002",
+    "capacity_kva": 100,
+    "status": "In Service",
+    "install_year": 2022
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430244.533,
+     9137002.253
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 3,
+   "properties": {
+    "asset_id": "TRF-0003",
+    "capacity_kva": 100,
+    "status": "In Service",
+    "install_year": 2012
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430401.87,
+     9136999.985
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 4,
+   "properties": {
+    "asset_id": "TRF-0004",
+    "capacity_kva": 160,
+    "status": "In Service",
+    "install_year": 2001
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430560.567,
+     9136999.018
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5,
+   "properties": {
+    "asset_id": "TRF-0005",
+    "capacity_kva": 100,
+    "status": "In Service",
+    "install_year": 2000
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430080.834,
+     9137220.944
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 6,
+   "properties": {
+    "asset_id": "TRF-0006",
+    "capacity_kva": 75,
+    "status": "In Service",
+    "install_year": 2020
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430241.714,
+     9137219.142
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 7,
+   "properties": {
+    "asset_id": "TRF-0007",
+    "capacity_kva": 160,
+    "status": "In Service",
+    "install_year": 2013
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430400.555,
+     9137220.667
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 8,
+   "properties": {
+    "asset_id": "TRF-0008",
+    "capacity_kva": 100,
+    "status": "In Service",
+    "install_year": 2001
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430560.297,
+     9137219.211
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 9,
+   "properties": {
+    "asset_id": "TRF-0009",
+    "capacity_kva": 50,
+    "status": "In Service",
+    "install_year": 2021
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430081.003,
+     9137441.766
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 10,
+   "properties": {
+    "asset_id": "TRF-0010",
+    "capacity_kva": 200,
+    "status": "In Service",
+    "install_year": 2031
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430241.953,
+     9137440.485
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 11,
+   "properties": {
+    "asset_id": "TRF-0011",
+    "capacity_kva": 160,
+    "status": "In Service",
+    "install_year": 2019
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430400.302,
+     9137441.31
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 12,
+   "properties": {
+    "asset_id": "TRF-0012",
+    "capacity_kva": 100,
+    "status": "In Service",
+    "install_year": 2022
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430559.406,
+     9137440.31
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 13,
+   "properties": {
+    "asset_id": "TRF-0013",
+    "capacity_kva": 160,
+    "status": "In Service",
+    "install_year": 2001
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430081.502,
+     9137661.815
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 14,
+   "properties": {
+    "asset_id": "TRF-0014",
+    "capacity_kva": 200,
+    "status": "In Service",
+    "install_year": 2005
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430240.746,
+     9137659.293
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 15,
+   "properties": {
+    "asset_id": "TRF-0015",
+    "capacity_kva": 100,
+    "status": "In Service",
+    "install_year": 2008
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430400.474,
+     9137660.65
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 16,
+   "properties": {
+    "asset_id": "TRF-0016",
+    "capacity_kva": 200,
+    "status": "In Service",
+    "install_year": 2000
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430559.285,
+     9137660.947
+    ]
+   }
+  }
+ ]
+}

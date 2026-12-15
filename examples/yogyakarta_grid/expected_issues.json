@@ -1,0 +1,102 @@
+[
+ {
+  "layer": "mv_lines",
+  "oid": 1,
+  "rule": "duplicate_geometry"
+ },
+ {
+  "layer": "mv_lines",
+  "oid": 5,
+  "rule": "range"
+ },
+ {
+  "layer": "mv_lines",
+  "oid": 22,
+  "rule": "connectivity"
+ },
+ {
+  "layer": "mv_lines",
+  "oid": 23,
+  "rule": "self_intersection"
+ },
+ {
+  "layer": "mv_lines",
+  "oid": 24,
+  "rule": "short_line"
+ },
+ {
+  "layer": "mv_lines",
+  "oid": 25,
+  "rule": "duplicate_geometry"
+ },
+ {
+  "layer": "poles",
+  "oid": 4,
+  "rule": "required"
+ },
+ {
+  "layer": "poles",
+  "oid": 21,
+  "rule": "required"
+ },
+ {
+  "layer": "poles",
+  "oid": 31,
+  "rule": "unique"
+ },
+ {
+  "layer": "poles",
+  "oid": 32,
+  "rule": "unique"
+ },
+ {
+  "layer": "poles",
+  "oid": 41,
+  "rule": "domain"
+ },
+ {
+  "layer": "poles",
+  "oid": 46,
+  "rule": "range"
+ },
+ {
+  "layer": "poles",
+  "oid": 51,
+  "rule": "pattern"
+ },
+ {
+  "layer": "poles",
+  "oid": 61,
+  "rule": "duplicate_geometry"
+ },
+ {
+  "layer": "poles",
+  "oid": 101,
+  "rule": "duplicate_geometry"
+ },
+ {
+  "layer": "poles",
+  "oid": 102,
+  "rule": "empty_geometry"
+ },
+ {
+  "layer": "poles",
+  "oid": 103,
+  "rule": "outside_extent"
+ },
+ {
+  "layer": "transformers",
+  "oid": 2,
+  "rule": "connectivity"
+ },
+ {
+  "layer": "transformers",
+  "oid": 6,
+  "rule": "domain"
+ },
+ {
+  "layer": "transformers",
+  "oid": 10,
+  "rule": "range"
+ }
+]

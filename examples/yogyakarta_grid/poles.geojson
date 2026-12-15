@@ -1,0 +1,1860 @@
+{
+ "type": "FeatureCollection",
+ "name": "poles",
+ "crs": {
+  "type": "name",
+  "properties": {
+   "name": "urn:ogc:def:crs:EPSG::32749"
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "id": 1,
+   "properties": {
+    "asset_id": "TG-00001",
+    "status": "In Service",
+    "material": "Besi",
+    "height_m": 9,
+    "install_year": 1997
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     429999.471,
+     9136998.953
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 2,
+   "properties": {
+    "asset_id": "TG-00002",
+    "status": "In Service",
+    "material": "Besi",
+    "height_m": 9,
+    "install_year": 2024
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430040.964,
+     9136998.782
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 3,
+   "properties": {
+    "asset_id": "TG-00003",
+    "status": "In Service",
+    "material": "Beton",
+    "height_m": 13,
+    "install_year": 1997
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430080.022,
+     9136998.612
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 4,
+   "properties": {
+    "asset_id": "TG-00004",
+    "status": null,
+    "material": "Beton",
+    "height_m": 9,
+    "install_year": 2002
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430119.222,
+     9137000.153
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5,
+   "properties": {
+    "asset_id": "TG-00005",
+    "status": "In Service",
+    "material": "Beton",
+    "height_m": 13,
+    "install_year": 1996
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430160.392,
+     9137000.249
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 6,
+   "properties": {
+    "asset_id": "TG-00006",
+    "status": "In Service",
+    "material": "Beton",
+    "height_m": 12,
+    "install_year": 2008
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430201.429,
+     9136998.64
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 7,
+   "properties": {
+    "asset_id": "TG-00007",
+    "status": "In Service",
+    "material": "Beton",
+    "height_m": 11,
+    "install_year": 1998
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430238.933,
+     9136998.853
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 8,
+   "properties": {
+    "asset_id": "TG-00008",
+    "status": "In Service",
+    "material": "Beton",
+    "height_m": 9,
+    "install_year": 2012
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430280.245,
+     9137000.417
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 9,
+   "properties": {
+    "asset_id": "TG-00009",
+    "status": "In Service",
+    "material": "Besi",
+    "height_m": 11,
+    "install_year": 2010
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430320.636,
+     9137000.193
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 10,
+   "properties": {
+    "asset_id": "TG-00010",
+    "status": "In Service",
+    "material": "Beton",
+    "height_m": 13,
+    "install_year": 2013
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430360.541,
+     9136999.783
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 11,
+   "properties": {
+    "asset_id": "TG-00011",
+    "status": "In Service",
+    "material": "Beton",
+    "height_m": 11,
+    "install_year": 2017
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430401.27,
+     9136999.585
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 12,
+   "properties": {
+    "asset_id": "TG-00012",
+    "status": "In Service",
+    "material": "Beton",
+    "height_m": 13,
+    "install_year": 2023
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430440.839,
+     9136998.746
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 13,
+   "properties": {
+    "asset_id": "TG-00013",
+    "status": "In Service",
+    "material": "Besi",
+    "height_m": 9,
+    "install_year": 1998
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430479.53,
+     9136999.847
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 14,
+   "properties": {
+    "asset_id": "TG-00014",
+    "status": "In Service",
+    "material": "Beton",
+    "height_m": 11,
+    "install_year": 2024
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430520.036,
+     9136998.995
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 15,
+   "properties": {
+    "asset_id": "TG-00015",
+    "status": "In Service",
+    "material": "Besi",
+    "height_m": 9,
+    "install_year": 2019
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430559.967,
+     9136998.618
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 16,
+   "properties": {
+    "asset_id": "TG-00016",
+    "status": "In Service",
+    "material": "Beton",
+    "height_m": 12,
+    "install_year": 2017
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430600.174,
+     9137000.867
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 17,
+   "properties": {
+    "asset_id": "TG-00017",
+    "status": "In Service",
+    "material": "Beton",
+    "height_m": 12,
+    "install_year": 2010
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430000.24,
+     9137219.869
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 18,
+   "properties": {
+    "asset_id": "TG-00018",
+    "status": "In Service",
+    "material": "Besi",
+    "height_m": 12,
+    "install_year": 2015
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430040.591,
+     9137218.695
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 19,
+   "properties": {
+    "asset_id": "TG-00019",
+    "status": "In Service",
+    "material": "Beton",
+    "height_m": 12,
+    "install_year": 2017
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430080.234,
+     9137220.544
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 20,
+   "properties": {
+    "asset_id": "TG-00020",
+    "status": "In Service",
+    "material": "Beton",
+    "height_m": 13,
+    "install_year": 2006
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430119.657,
+     9137220.506
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 21,
+   "properties": {
+    "asset_id": "TG-00021",
+    "status": "  ",
+    "material": "Beton",
+    "height_m": 11,
+    "install_year": 2019
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430159.004,
+     9137218.851
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 22,
+   "properties": {
+    "asset_id": "TG-00022",
+    "status": "In Service",
+    "material": "Beton",
+    "height_m": 13,
+    "install_year": 2024
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430199.362,
+     9137220.715
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 23,
+   "properties": {
+    "asset_id": "TG-00023",
+    "status": "In Service",
+    "material": "Beton",
+    "height_m": 13,
+    "install_year": 2012
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430241.114,
+     9137218.742
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 24,
+   "properties": {
+    "asset_id": "TG-00024",
+    "status": "In Service",
+    "material": "Beton",
+    "height_m": 12,
+    "install_year": 2017
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430279.334,
+     9137218.911
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 25,
+   "properties": {
+    "asset_id": "TG-00025",
+    "status": "In Service",
+    "material": "Beton",
+    "height_m": 11,
+    "install_year": 1999
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430319.746,
+     9137219.576
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 26,
+   "properties": {
+    "asset_id": "TG-00026",
+    "status": "In Service",
+    "material": "Besi",
+    "height_m": 11,
+    "install_year": 1995
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430358.749,
+     9137218.954
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 27,
+   "properties": {
+    "asset_id": "TG-00027",
+    "status": "In Service",
+    "material": "Beton",
+    "height_m": 12,
+    "install_year": 1995
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430399.955,
+     9137220.267
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 28,
+   "properties": {
+    "asset_id": "TG-00028",
+    "status": "In Service",
+    "material": "Besi",
+    "height_m": 12,
+    "install_year": 1999
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430438.937,
+     9137220.104
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 29,
+   "properties": {
+    "asset_id": "TG-00029",
+    "status": "In Service",
+    "material": "Besi",
+    "height_m": 9,
+    "install_year": 2009
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430480.571,
+     9137220.046
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 30,
+   "properties": {
+    "asset_id": "TG-00030",
+    "status": "In Service",
+    "material": "Besi",
+    "height_m": 13,
+    "install_year": 2007
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430521.199,
+     9137220.84
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 31,
+   "properties": {
+    "asset_id": "TG-00032",
+    "status": "In Service",
+    "material": "Besi",
+    "height_m": 13,
+    "install_year": 1996
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430559.697,
+     9137218.811
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 32,
+   "properties": {
+    "asset_id": "TG-00032",
+    "status": "In Service",
+    "material": "Beton",
+    "height_m": 11,
+    "install_year": 1998
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430599.072,
+     9137221.454
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 33,
+   "properties": {
+    "asset_id": "TG-00033",
+    "status": "In Service",
+    "material": "Besi",
+    "height_m": 9,
+    "install_year": 2006
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     429998.807,
+     9137440.2
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 34,
+   "properties": {
+    "asset_id": "TG-00034",
+    "status": "In Service",
+    "material": "Beton",
+    "height_m": 13,
+    "install_year": 1999
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430040.341,
+     9137438.711
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 35,
+   "properties": {
+    "asset_id": "TG-00035",
+    "status": "In Service",
+    "material": "Besi",
+    "height_m": 12,
+    "install_year": 2010
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430080.403,
+     9137441.366
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 36,
+   "properties": {
+    "asset_id": "TG-00036",
+    "status": "In Service",
+    "material": "Beton",
+    "height_m": 13,
+    "install_year": 2010
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430118.869,
+     9137441.047
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 37,
+   "properties": {
+    "asset_id": "TG-00037",
+    "status": "In Service",
+    "material": "Besi",
+    "height_m": 12,
+    "install_year": 2018
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430159.436,
+     9137438.932
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 38,
+   "properties": {
+    "asset_id": "TG-00038",
+    "status": "In Service",
+    "material": "Beton",
+    "height_m": 9,
+    "install_year": 2001
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430199.294,
+     9137440.987
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 39,
+   "properties": {
+    "asset_id": "TG-00039",
+    "status": "In Service",
+    "material": "Beton",
+    "height_m": 9,
+    "install_year": 2019
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430241.353,
+     9137440.085
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 40,
+   "properties": {
+    "asset_id": "TG-00040",
+    "status": "In Service",
+    "material": "Beton",
+    "height_m": 12,
+    "install_year": 2011
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430280.084,
+     9137441.436
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 41,
+   "properties": {
+    "asset_id": "TG-00041",
+    "status": "In Service",
+    "material": "Bambu",
+    "height_m": 12,
+    "install_year": 2015
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430319.6,
+     9137439.001
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 42,
+   "properties": {
+    "asset_id": "TG-00042",
+    "status": "In Service",
+    "material": "Beton",
+    "height_m": 11,
+    "install_year": 2021
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430359.169,
+     9137440.935
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 43,
+   "properties": {
+    "asset_id": "TG-00043",
+    "status": "In Service",
+    "material": "Beton",
+    "height_m": 13,
+    "install_year": 2006
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430399.702,
+     9137440.91
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 44,
+   "properties": {
+    "asset_id": "TG-00044",
+    "status": "In Service",
+    "material": "Beton",
+    "height_m": 13,
+    "install_year": 2003
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430440.693,
+     9137441.469
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 45,
+   "properties": {
+    "asset_id": "TG-00045",
+    "status": "In Service",
+    "material": "Beton",
+    "height_m": 13,
+    "install_year": 2020
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430479.081,
+     9137440.315
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 46,
+   "properties": {
+    "asset_id": "TG-00046",
+    "status": "In Service",
+    "material": "Beton",
+    "height_m": 45,
+    "install_year": 2002
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430521.311,
+     9137441.464
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 47,
+   "properties": {
+    "asset_id": "TG-00047",
+    "status": "In Service",
+    "material": "Beton",
+    "height_m": 11,
+    "install_year": 2010
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430558.806,
+     9137439.91
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 48,
+   "properties": {
+    "asset_id": "TG-00048",
+    "status": "In Service",
+    "material": "Beton",
+    "height_m": 13,
+    "install_year": 2024
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430600.372,
+     9137441.201
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 49,
+   "properties": {
+    "asset_id": "TG-00049",
+    "status": "In Service",
+    "material": "Beton",
+    "height_m": 11,
+    "install_year": 2010
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     429998.754,
+     9137660.482
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 50,
+   "properties": {
+    "asset_id": "TG-00050",
+    "status": "In Service",
+    "material": "Besi",
+    "height_m": 12,
+    "install_year": 1997
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430041.167,
+     9137659.802
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 51,
+   "properties": {
+    "asset_id": "TG-12",
+    "status": "In Service",
+    "material": "Beton",
+    "height_m": 13,
+    "install_year": 2007
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430080.902,
+     9137661.415
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 52,
+   "properties": {
+    "asset_id": "TG-00052",
+    "status": "In Service",
+    "material": "Beton",
+    "height_m": 11,
+    "install_year": 1999
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430120.73,
+     9137658.755
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 53,
+   "properties": {
+    "asset_id": "TG-00053",
+    "status": "In Service",
+    "material": "Beton",
+    "height_m": 11,
+    "install_year": 2014
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430158.583,
+     9137660.272
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 54,
+   "properties": {
+    "asset_id": "TG-00054",
+    "status": "In Service",
+    "material": "Besi",
+    "height_m": 12,
+    "install_year": 1999
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430200.98,
+     9137661.441
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 55,
+   "properties": {
+    "asset_id": "TG-00055",
+    "status": "In Service",
+    "material": "Beton",
+    "height_m": 9,
+    "install_year": 2011
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430240.146,
+     9137658.893
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 56,
+   "properties": {
+    "asset_id": "TG-00056",
+    "status": "In Service",
+    "material": "Beton",
+    "height_m": 11,
+    "install_year": 1995
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430280.748,
+     9137658.918
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 57,
+   "properties": {
+    "asset_id": "TG-00057",
+    "status": "In Service",
+    "material": "Beton",
+    "height_m": 12,
+    "install_year": 2003
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430319.256,
+     9137659.379
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 58,
+   "properties": {
+    "asset_id": "TG-00058",
+    "status": "In Service",
+    "material": "Beton",
+    "height_m": 12,
+    "install_year": 2023
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430360.133,
+     9137661.003
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 59,
+   "properties": {
+    "asset_id": "TG-00059",
+    "status": "In Service",
+    "material": "Besi",
+    "height_m": 13,
+    "install_year": 2021
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430399.874,
+     9137660.25
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 60,
+   "properties": {
+    "asset_id": "TG-00060",
+    "status": "In Service",
+    "material": "Besi",
+    "height_m": 11,
+    "install_year": 2011
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430441.253,
+     9137660.005
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 61,
+   "properties": {
+    "asset_id": "TG-00061",
+    "status": "In Service",
+    "material": "Beton",
+    "height_m": 9,
+    "install_year": 2019
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430480.032,
+     9137661.118
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 62,
+   "properties": {
+    "asset_id": "TG-00062",
+    "status": "In Service",
+    "material": "Beton",
+    "height_m": 9,
+    "install_year": 2012
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430520.898,
+     9137659.017
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 63,
+   "properties": {
+    "asset_id": "TG-00063",
+    "status": "In Service",
+    "material": "Besi",
+    "height_m": 13,
+    "install_year": 2020
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430558.685,
+     9137660.547
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 64,
+   "properties": {
+    "asset_id": "TG-00064",
+    "status": "In Service",
+    "material": "Beton",
+    "height_m": 11,
+    "install_year": 2001
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430600.829,
+     9137661.15
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 65,
+   "properties": {
+    "asset_id": "TG-00065",
+    "status": "In Service",
+    "material": "Besi",
+    "height_m": 9,
+    "install_year": 2019
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     429999.641,
+     9137043.136
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 66,
+   "properties": {
+    "asset_id": "TG-00066",
+    "status": "In Service",
+    "material": "Beton",
+    "height_m": 13,
+    "install_year": 2005
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430000.567,
+     9137087.319
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 67,
+   "properties": {
+    "asset_id": "TG-00067",
+    "status": "In Service",
+    "material": "Besi",
+    "height_m": 11,
+    "install_year": 2017
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430000.157,
+     9137131.502
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 68,
+   "properties": {
+    "asset_id": "TG-00068",
+    "status": "In Service",
+    "material": "Besi",
+    "height_m": 13,
+    "install_year": 2011
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     429999.64,
+     9137175.685
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 69,
+   "properties": {
+    "asset_id": "TG-00069",
+    "status": "In Service",
+    "material": "Beton",
+    "height_m": 11,
+    "install_year": 2021
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430000.352,
+     9137263.935
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 70,
+   "properties": {
+    "asset_id": "TG-00070",
+    "status": "In Service",
+    "material": "Beton",
+    "height_m": 9,
+    "install_year": 2007
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     429999.562,
+     9137308.001
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 71,
+   "properties": {
+    "asset_id": "TG-00071",
+    "status": "In Service",
+    "material": "Beton",
+    "height_m": 11,
+    "install_year": 2008
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     429999.264,
+     9137352.068
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 72,
+   "properties": {
+    "asset_id": "TG-00072",
+    "status": "In Service",
+    "material": "Besi",
+    "height_m": 12,
+    "install_year": 2020
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     429998.24,
+     9137396.134
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 73,
+   "properties": {
+    "asset_id": "TG-00073",
+    "status": "In Service",
+    "material": "Beton",
+    "height_m": 12,
+    "install_year": 1999
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     429999.591,
+     9137484.257
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 74,
+   "properties": {
+    "asset_id": "TG-00074",
+    "status": "In Service",
+    "material": "Beton",
+    "height_m": 13,
+    "install_year": 2002
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     429998.292,
+     9137528.313
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 75,
+   "properties": {
+    "asset_id": "TG-00075",
+    "status": "In Service",
+    "material": "Beton",
+    "height_m": 13,
+    "install_year": 2023
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     429999.269,
+     9137572.369
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 76,
+   "properties": {
+    "asset_id": "TG-00076",
+    "status": "In Service",
+    "material": "Besi",
+    "height_m": 11,
+    "install_year": 2000
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     429998.739,
+     9137616.425
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 77,
+   "properties": {
+    "asset_id": "TG-00077",
+    "status": "In Service",
+    "material": "Besi",
+    "height_m": 13,
+    "install_year": 2005
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430320.321,
+     9137044.07
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 78,
+   "properties": {
+    "asset_id": "TG-00078",
+    "status": "In Service",
+    "material": "Beton",
+    "height_m": 12,
+    "install_year": 1997
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430320.123,
+     9137087.946
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 79,
+   "properties": {
+    "asset_id": "TG-00079",
+    "status": "In Service",
+    "material": "Beton",
+    "height_m": 12,
+    "install_year": 2012
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430320.546,
+     9137131.823
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 80,
+   "properties": {
+    "asset_id": "TG-00080",
+    "status": "In Service",
+    "material": "Besi",
+    "height_m": 9,
+    "install_year": 2007
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430319.841,
+     9137175.7
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 81,
+   "properties": {
+    "asset_id": "TG-00081",
+    "status": "In Service",
+    "material": "Beton",
+    "height_m": 9,
+    "install_year": 1998
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430319.752,
+     9137263.461
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 82,
+   "properties": {
+    "asset_id": "TG-00082",
+    "status": "In Service",
+    "material": "Beton",
+    "height_m": 9,
+    "install_year": 1997
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430320.658,
+     9137307.346
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 83,
+   "properties": {
+    "asset_id": "TG-00083",
+    "status": "In Service",
+    "material": "Beton",
+    "height_m": 11,
+    "install_year": 2003
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430319.19,
+     9137351.231
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 84,
+   "properties": {
+    "asset_id": "TG-00084",
+    "status": "In Service",
+    "material": "Beton",
+    "height_m": 12,
+    "install_year": 2007
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430320.141,
+     9137395.116
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 85,
+   "properties": {
+    "asset_id": "TG-00085",
+    "status": "In Service",
+    "material": "Besi",
+    "height_m": 13,
+    "install_year": 2017
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430319.604,
+     9137483.077
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 86,
+   "properties": {
+    "asset_id": "TG-00086",
+    "status": "In Service",
+    "material": "Beton",
+    "height_m": 9,
+    "install_year": 2020
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430319.116,
+     9137527.152
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 87,
+   "properties": {
+    "asset_id": "TG-00087",
+    "status": "In Service",
+    "material": "Beton",
+    "height_m": 9,
+    "install_year": 2003
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430319.77,
+     9137571.228
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 88,
+   "properties": {
+    "asset_id": "TG-00088",
+    "status": "In Service",
+    "material": "Besi",
+    "height_m": 9,
+    "install_year": 2020
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430320.201,
+     9137615.303
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 89,
+   "properties": {
+    "asset_id": "TG-00089",
+    "status": "In Service",
+    "material": "Beton",
+    "height_m": 9,
+    "install_year": 2003
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430599.121,
+     9137044.985
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 90,
+   "properties": {
+    "asset_id": "TG-00090",
+    "status": "In Service",
+    "material": "Beton",
+    "height_m": 9,
+    "install_year": 2005
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430600.459,
+     9137089.102
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 91,
+   "properties": {
+    "asset_id": "TG-00091",
+    "status": "In Service",
+    "material": "Beton",
+    "height_m": 12,
+    "install_year": 2014
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430600.501,
+     9137133.219
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 92,
+   "properties": {
+    "asset_id": "TG-00092",
+    "status": "In Service",
+    "material": "Besi",
+    "height_m": 11,
+    "install_year": 1998
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430598.551,
+     9137177.337
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 93,
+   "properties": {
+    "asset_id": "TG-00093",
+    "status": "In Service",
+    "material": "Beton",
+    "height_m": 11,
+    "install_year": 2024
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430598.856,
+     9137265.403
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 94,
+   "properties": {
+    "asset_id": "TG-00094",
+    "status": "In Service",
+    "material": "Beton",
+    "height_m": 11,
+    "install_year": 2004
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430599.216,
+     9137309.353
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 95,
+   "properties": {
+    "asset_id": "TG-00095",
+    "status": "In Service",
+    "material": "Besi",
+    "height_m": 11,
+    "install_year": 2003
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430599.743,
+     9137353.302
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 96,
+   "properties": {
+    "asset_id": "TG-00096",
+    "status": "In Service",
+    "material": "Beton",
+    "height_m": 12,
+    "install_year": 1996
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430599.806,
+     9137397.252
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 97,
+   "properties": {
+    "asset_id": "TG-00097",
+    "status": "In Service",
+    "material": "Besi",
+    "height_m": 11,
+    "install_year": 2011
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430599.501,
+     9137485.191
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 98,
+   "properties": {
+    "asset_id": "TG-00098",
+    "status": "In Service",
+    "material": "Beton",
+    "height_m": 9,
+    "install_year": 2016
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430600.505,
+     9137529.18
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 99,
+   "properties": {
+    "asset_id": "TG-00099",
+    "status": "In Service",
+    "material": "Beton",
+    "height_m": 13,
+    "install_year": 2012
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430601.284,
+     9137573.17
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 100,
+   "properties": {
+    "asset_id": "TG-00100",
+    "status": "In Service",
+    "material": "Beton",
+    "height_m": 12,
+    "install_year": 2017
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430601.407,
+     9137617.16
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 101,
+   "properties": {
+    "asset_id": "TG-00101",
+    "status": "In Service",
+    "material": "Beton",
+    "height_m": 12,
+    "install_year": 2005
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430480.232,
+     9137661.018
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 102,
+   "properties": {
+    "asset_id": "TG-00102",
+    "status": "In Service",
+    "material": "Besi",
+    "height_m": 12,
+    "install_year": 2002
+   },
+   "geometry": null
+  },
+  {
+   "type": "Feature",
+   "id": 103,
+   "properties": {
+    "asset_id": "TG-00103",
+    "status": "In Service",
+    "material": "Beton",
+    "height_m": 12,
+    "install_year": 2001
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     520300.0,
+     9137150.0
+    ]
+   }
+  }
+ ]
+}

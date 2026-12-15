@@ -1,0 +1,21 @@
+layer,oid,rule,severity,field,message,x,y
+poles,4,required,error,status,'status' is empty,430119.222,9137000.153
+poles,21,required,error,status,'status' is empty,430159.004,9137218.851
+poles,31,unique,error,asset_id,"'asset_id' value 'TG-00032' is shared by OIDs 31, 32",430559.697,9137218.811
+poles,32,unique,error,asset_id,"'asset_id' value 'TG-00032' is shared by OIDs 31, 32",430599.072,9137221.454
+poles,41,domain,error,material,'material' = 'Bambu' is not an allowed value,430319.6,9137439.001
+poles,46,range,warning,height_m,"'height_m' = 45 is outside [7, 20]",430521.311,9137441.464
+poles,51,pattern,warning,asset_id,'asset_id' = 'TG-12' does not match TG-\d{5},430080.902,9137661.415
+poles,102,empty_geometry,error,,Feature has no geometry,,
+poles,61,duplicate_geometry,warning,,Point lies within 0.5 of OID(s) 101,430480.032,9137661.118
+poles,101,duplicate_geometry,warning,,Point lies within 0.5 of OID(s) 61,430480.232,9137661.018
+poles,103,outside_extent,error,,"Vertex (520300.0, 9137150.0) is outside the project extent",520300.0,9137150.0
+transformers,6,domain,error,capacity_kva,'capacity_kva' = '75' is not an allowed value,430241.714,9137219.142
+transformers,10,range,warning,install_year,"'install_year' = 2031 is outside [1970, 2026]",430241.953,9137440.485
+transformers,2,connectivity,error,,Point not within 2.0 of poles,430244.533,9137002.253
+mv_lines,5,range,warning,voltage_kv,"'voltage_kv' = 2 is outside [6, 24]",430299.6479394054,9137219.245276198
+mv_lines,23,self_intersection,error,,Line crosses itself,430164.657,9137228.006
+mv_lines,24,short_line,warning,,Line length 0.30 is below 1.0,430280.234,9137441.436
+mv_lines,1,duplicate_geometry,warning,,Line duplicates OID(s) 25,430100.46480939724,9136999.41563187
+mv_lines,25,duplicate_geometry,warning,,Line duplicates OID(s) 1,430100.46480939724,9136999.41563187
+mv_lines,22,connectivity,error,,1 line end(s) not within 1.0 of poles,430640.829,9137706.15

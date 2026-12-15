@@ -1,0 +1,405 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430119.222,
+     9137000.153
+    ]
+   },
+   "properties": {
+    "layer": "poles",
+    "oid": 4,
+    "rule": "required",
+    "severity": "error",
+    "field": "status",
+    "message": "'status' is empty",
+    "x": 430119.222,
+    "y": 9137000.153
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430159.004,
+     9137218.851
+    ]
+   },
+   "properties": {
+    "layer": "poles",
+    "oid": 21,
+    "rule": "required",
+    "severity": "error",
+    "field": "status",
+    "message": "'status' is empty",
+    "x": 430159.004,
+    "y": 9137218.851
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430559.697,
+     9137218.811
+    ]
+   },
+   "properties": {
+    "layer": "poles",
+    "oid": 31,
+    "rule": "unique",
+    "severity": "error",
+    "field": "asset_id",
+    "message": "'asset_id' value 'TG-00032' is shared by OIDs 31, 32",
+    "x": 430559.697,
+    "y": 9137218.811
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430599.072,
+     9137221.454
+    ]
+   },
+   "properties": {
+    "layer": "poles",
+    "oid": 32,
+    "rule": "unique",
+    "severity": "error",
+    "field": "asset_id",
+    "message": "'asset_id' value 'TG-00032' is shared by OIDs 31, 32",
+    "x": 430599.072,
+    "y": 9137221.454
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430319.6,
+     9137439.001
+    ]
+   },
+   "properties": {
+    "layer": "poles",
+    "oid": 41,
+    "rule": "domain",
+    "severity": "error",
+    "field": "material",
+    "message": "'material' = 'Bambu' is not an allowed value",
+    "x": 430319.6,
+    "y": 9137439.001
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430521.311,
+     9137441.464
+    ]
+   },
+   "properties": {
+    "layer": "poles",
+    "oid": 46,
+    "rule": "range",
+    "severity": "warning",
+    "field": "height_m",
+    "message": "'height_m' = 45 is outside [7, 20]",
+    "x": 430521.311,
+    "y": 9137441.464
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430080.902,
+     9137661.415
+    ]
+   },
+   "properties": {
+    "layer": "poles",
+    "oid": 51,
+    "rule": "pattern",
+    "severity": "warning",
+    "field": "asset_id",
+    "message": "'asset_id' = 'TG-12' does not match TG-\\d{5}",
+    "x": 430080.902,
+    "y": 9137661.415
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "layer": "poles",
+    "oid": 102,
+    "rule": "empty_geometry",
+    "severity": "error",
+    "field": null,
+    "message": "Feature has no geometry",
+    "x": null,
+    "y": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430480.032,
+     9137661.118
+    ]
+   },
+   "properties": {
+    "layer": "poles",
+    "oid": 61,
+    "rule": "duplicate_geometry",
+    "severity": "warning",
+    "field": null,
+    "message": "Point lies within 0.5 of OID(s) 101",
+    "x": 430480.032,
+    "y": 9137661.118
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430480.232,
+     9137661.018
+    ]
+   },
+   "properties": {
+    "layer": "poles",
+    "oid": 101,
+    "rule": "duplicate_geometry",
+    "severity": "warning",
+    "field": null,
+    "message": "Point lies within 0.5 of OID(s) 61",
+    "x": 430480.232,
+    "y": 9137661.018
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     520300.0,
+     9137150.0
+    ]
+   },
+   "properties": {
+    "layer": "poles",
+    "oid": 103,
+    "rule": "outside_extent",
+    "severity": "error",
+    "field": null,
+    "message": "Vertex (520300.0, 9137150.0) is outside the project extent",
+    "x": 520300.0,
+    "y": 9137150.0
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430241.714,
+     9137219.142
+    ]
+   },
+   "properties": {
+    "layer": "transformers",
+    "oid": 6,
+    "rule": "domain",
+    "severity": "error",
+    "field": "capacity_kva",
+    "message": "'capacity_kva' = '75' is not an allowed value",
+    "x": 430241.714,
+    "y": 9137219.142
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430241.953,
+     9137440.485
+    ]
+   },
+   "properties": {
+    "layer": "transformers",
+    "oid": 10,
+    "rule": "range",
+    "severity": "warning",
+    "field": "install_year",
+    "message": "'install_year' = 2031 is outside [1970, 2026]",
+    "x": 430241.953,
+    "y": 9137440.485
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430244.533,
+     9137002.253
+    ]
+   },
+   "properties": {
+    "layer": "transformers",
+    "oid": 2,
+    "rule": "connectivity",
+    "severity": "error",
+    "field": null,
+    "message": "Point not within 2.0 of poles",
+    "x": 430244.533,
+    "y": 9137002.253
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430299.6479394054,
+     9137219.245276198
+    ]
+   },
+   "properties": {
+    "layer": "mv_lines",
+    "oid": 5,
+    "rule": "range",
+    "severity": "warning",
+    "field": "voltage_kv",
+    "message": "'voltage_kv' = 2 is outside [6, 24]",
+    "x": 430299.6479394054,
+    "y": 9137219.245276198
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430164.657,
+     9137228.006
+    ]
+   },
+   "properties": {
+    "layer": "mv_lines",
+    "oid": 23,
+    "rule": "self_intersection",
+    "severity": "error",
+    "field": null,
+    "message": "Line crosses itself",
+    "x": 430164.657,
+    "y": 9137228.006
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430280.234,
+     9137441.436
+    ]
+   },
+   "properties": {
+    "layer": "mv_lines",
+    "oid": 24,
+    "rule": "short_line",
+    "severity": "warning",
+    "field": null,
+    "message": "Line length 0.30 is below 1.0",
+    "x": 430280.234,
+    "y": 9137441.436
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430100.46480939724,
+     9136999.41563187
+    ]
+   },
+   "properties": {
+    "layer": "mv_lines",
+    "oid": 1,
+    "rule": "duplicate_geometry",
+    "severity": "warning",
+    "field": null,
+    "message": "Line duplicates OID(s) 25",
+    "x": 430100.46480939724,
+    "y": 9136999.41563187
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430100.46480939724,
+     9136999.41563187
+    ]
+   },
+   "properties": {
+    "layer": "mv_lines",
+    "oid": 25,
+    "rule": "duplicate_geometry",
+    "severity": "warning",
+    "field": null,
+    "message": "Line duplicates OID(s) 1",
+    "x": 430100.46480939724,
+    "y": 9136999.41563187
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     430640.829,
+     9137706.15
+    ]
+   },
+   "properties": {
+    "layer": "mv_lines",
+    "oid": 22,
+    "rule": "connectivity",
+    "severity": "error",
+    "field": null,
+    "message": "1 line end(s) not within 1.0 of poles",
+    "x": 430640.829,
+    "y": 9137706.15
+   }
+  }
+ ],
+ "crs": {
+  "type": "name",
+  "properties": {
+   "name": "urn:ogc:def:crs:EPSG::32749"
+  }
+ }
+}

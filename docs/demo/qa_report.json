@@ -1,0 +1,239 @@
+{
+  "name": "20 kV distribution network QA - Yogyakarta demo",
+  "source": "examples/yogyakarta_grid",
+  "run_at": "2026-12-15 03:40 UTC",
+  "seconds": 0.001,
+  "errors": 11,
+  "warnings": 9,
+  "feature_counts": {
+    "mv_lines": 25,
+    "poles": 103,
+    "transformers": 16
+  },
+  "summary": {
+    "poles": {
+      "required": 2,
+      "unique": 2,
+      "domain": 1,
+      "range": 1,
+      "pattern": 1,
+      "empty_geometry": 1,
+      "duplicate_geometry": 2,
+      "outside_extent": 1
+    },
+    "transformers": {
+      "domain": 1,
+      "range": 1,
+      "connectivity": 1
+    },
+    "mv_lines": {
+      "range": 1,
+      "self_intersection": 1,
+      "short_line": 1,
+      "duplicate_geometry": 2,
+      "connectivity": 1
+    }
+  },
+  "issues": [
+    {
+      "layer": "poles",
+      "oid": 4,
+      "rule": "required",
+      "severity": "error",
+      "field": "status",
+      "message": "'status' is empty",
+      "x": 430119.222,
+      "y": 9137000.153
+    },
+    {
+      "layer": "poles",
+      "oid": 21,
+      "rule": "required",
+      "severity": "error",
+      "field": "status",
+      "message": "'status' is empty",
+      "x": 430159.004,
+      "y": 9137218.851
+    },
+    {
+      "layer": "poles",
+      "oid": 31,
+      "rule": "unique",
+      "severity": "error",
+      "field": "asset_id",
+      "message": "'asset_id' value 'TG-00032' is shared by OIDs 31, 32",
+      "x": 430559.697,
+      "y": 9137218.811
+    },
+    {
+      "layer": "poles",
+      "oid": 32,
+      "rule": "unique",
+      "severity": "error",
+      "field": "asset_id",
+      "message": "'asset_id' value 'TG-00032' is shared by OIDs 31, 32",
+      "x": 430599.072,
+      "y": 9137221.454
+    },
+    {
+      "layer": "poles",
+      "oid": 41,
+      "rule": "domain",
+      "severity": "error",
+      "field": "material",
+      "message": "'material' = 'Bambu' is not an allowed value",
+      "x": 430319.6,
+      "y": 9137439.001
+    },
+    {
+      "layer": "poles",
+      "oid": 46,
+      "rule": "range",
+      "severity": "warning",
+      "field": "height_m",
+      "message": "'height_m' = 45 is outside [7, 20]",
+      "x": 430521.311,
+      "y": 9137441.464
+    },
+    {
+      "layer": "poles",
+      "oid": 51,
+      "rule": "pattern",
+      "severity": "warning",
+      "field": "asset_id",
+      "message": "'asset_id' = 'TG-12' does not match TG-\\d{5}",
+      "x": 430080.902,
+      "y": 9137661.415
+    },
+    {
+      "layer": "poles",
+      "oid": 102,
+      "rule": "empty_geometry",
+      "severity": "error",
+      "field": null,
+      "message": "Feature has no geometry",
+      "x": null,
+      "y": null
+    },
+    {
+      "layer": "poles",
+      "oid": 61,
+      "rule": "duplicate_geometry",
+      "severity": "warning",
+      "field": null,
+      "message": "Point lies within 0.5 of OID(s) 101",
+      "x": 430480.032,
+      "y": 9137661.118
+    },
+    {
+      "layer": "poles",
+      "oid": 101,
+      "rule": "duplicate_geometry",
+      "severity": "warning",
+      "field": null,
+      "message": "Point lies within 0.5 of OID(s) 61",
+      "x": 430480.232,
+      "y": 9137661.018
+    },
+    {
+      "layer": "poles",
+      "oid": 103,
+      "rule": "outside_extent",
+      "severity": "error",
+      "field": null,
+      "message": "Vertex (520300.0, 9137150.0) is outside the project extent",
+      "x": 520300.0,
+      "y": 9137150.0
+    },
+    {
+      "layer": "transformers",
+      "oid": 6,
+      "rule": "domain",
+      "severity": "error",
+      "field": "capacity_kva",
+      "message": "'capacity_kva' = '75' is not an allowed value",
+      "x": 430241.714,
+      "y": 9137219.142
+    },
+    {
+      "layer": "transformers",
+      "oid": 10,
+      "rule": "range",
+      "severity": "warning",
+      "field": "install_year",
+      "message": "'install_year' = 2031 is outside [1970, 2026]",
+      "x": 430241.953,
+      "y": 9137440.485
+    },
+    {
+      "layer": "transformers",
+      "oid": 2,
+      "rule": "connectivity",
+      "severity": "error",
+      "field": null,
+      "message": "Point not within 2.0 of poles",
+      "x": 430244.533,
+      "y": 9137002.253
+    },
+    {
+      "layer": "mv_lines",
+      "oid": 5,
+      "rule": "range",
+      "severity": "warning",
+      "field": "voltage_kv",
+      "message": "'voltage_kv' = 2 is outside [6, 24]",
+      "x": 430299.6479394054,
+      "y": 9137219.245276198
+    },
+    {
+      "layer": "mv_lines",
+      "oid": 23,
+      "rule": "self_intersection",
+      "severity": "error",
+      "field": null,
+      "message": "Line crosses itself",
+      "x": 430164.657,
+      "y": 9137228.006
+    },
+    {
+      "layer": "mv_lines",
+      "oid": 24,
+      "rule": "short_line",
+      "severity": "warning",
+      "field": null,
+      "message": "Line length 0.30 is below 1.0",
+      "x": 430280.234,
+      "y": 9137441.436
+    },
+    {
+      "layer": "mv_lines",
+      "oid": 1,
+      "rule": "duplicate_geometry",
+      "severity": "warning",
+      "field": null,
+      "message": "Line duplicates OID(s) 25",
+      "x": 430100.46480939724,
+      "y": 9136999.41563187
+    },
+    {
+      "layer": "mv_lines",
+      "oid": 25,
+      "rule": "duplicate_geometry",
+      "severity": "warning",
+      "field": null,
+      "message": "Line duplicates OID(s) 1",
+      "x": 430100.46480939724,
+      "y": 9136999.41563187
+    },
+    {
+      "layer": "mv_lines",
+      "oid": 22,
+      "rule": "connectivity",
+      "severity": "error",
+      "field": null,
+      "message": "1 line end(s) not within 1.0 of poles",
+      "x": 430640.829,
+      "y": 9137706.15
+    }
+  ]
+}

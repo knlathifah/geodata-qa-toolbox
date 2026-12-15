@@ -8,8 +8,7 @@ It is NOT a substitute for a final run inside ArcGIS Pro.
 import os
 import types
 
-# ------------------------------------------------------------- "database" --
-# path -> {"shapeType", "wkid", "fields": [(name, type)], "rows": [(oid, shape, *attrs)]}
+# Fake feature classes: path -> {"shapeType", "wkid", "fields": [(name, type)], "rows": [(oid, shape, *attrs)]}
 FEATURE_CLASSES = {}
 WORKSPACES = {}          # workspace path -> [fc names]
 PARAM_OUT = {}
@@ -47,7 +46,6 @@ def register_fc(workspace, name, shape_type, wkid, fields, rows):
     return path
 
 
-# ------------------------------------------------------------------ API --
 class ExecuteError(Exception):
     pass
 

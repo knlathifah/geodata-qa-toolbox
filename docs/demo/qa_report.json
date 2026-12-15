@@ -1,8 +1,8 @@
 {
   "name": "20 kV distribution network QA - Yogyakarta demo",
   "source": "examples/yogyakarta_grid",
-  "run_at": "2026-12-15 04:06 UTC",
-  "seconds": 0.002,
+  "run_at": "2026-12-15 04:24 UTC",
+  "seconds": 0.001,
   "errors": 11,
   "warnings": 9,
   "feature_counts": {

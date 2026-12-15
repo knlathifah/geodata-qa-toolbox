@@ -52,7 +52,7 @@ def expect(layer, oid, rule):
     expected.append({"layer": layer, "oid": oid, "rule": rule})
 
 
-# ---- clean backbone: two feeders, poles every 40 m, one line per span run
+# Clean backbone: four streets of poles 40 m apart, one line per five spans.
 feeder_pole_xy = []
 for row in range(4):                     # 4 east-west streets
     y = Y0 + row * 220.0
@@ -84,8 +84,7 @@ for pts in feeder_pole_xy:
     for x, y in pts[2::4]:
         trafo(x + 0.6, y + 0.4)
 
-# ---- planted errors --------------------------------------------------------
-# poles
+# Planted errors; each one is also recorded in expected_issues.json.
 p = poles[3];  p["props"]["status"] = None;       expect("poles", p["id"], "required")
 p = poles[20]; p["props"]["status"] = "  ";       expect("poles", p["id"], "required")
 p = poles[30]; p["props"]["asset_id"] = poles[31]["props"]["asset_id"]
@@ -100,13 +99,11 @@ nul = pole(None, None);                            expect("poles", nul, "empty_g
 far = pole(X0 + 90000 + 300, Y0 + 150)             # easting typo: extra '9'
 expect("poles", far, "outside_extent")
 
-# transformers
 t = transformers[1]; t["xy"] = (t["xy"][0] + 5.0, t["xy"][1] + 3.0)
 expect("transformers", t["id"], "connectivity")
 t = transformers[5]; t["props"]["capacity_kva"] = 75; expect("transformers", t["id"], "domain")
 t = transformers[9]; t["props"]["install_year"] = 2031; expect("transformers", t["id"], "range")
 
-# lines
 a = feeder_pole_xy[3][15]                          # dangling: free end about 60 m from any pole
 dang = line([a, (a[0] + 25.0, a[1] + 30.0), (a[0] + 40.0, a[1] + 45.0)])
 expect("mv_lines", dang, "connectivity")
@@ -121,7 +118,6 @@ expect("mv_lines", orig["id"], "duplicate_geometry"); expect("mv_lines", twin, "
 lines[4]["props"]["voltage_kv"] = 2;               expect("mv_lines", lines[4]["id"], "range")
 
 
-# ---- write -----------------------------------------------------------------
 def fc(features, gtype):
     return {
         "type": "FeatureCollection",

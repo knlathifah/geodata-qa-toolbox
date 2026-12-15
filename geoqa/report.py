@@ -53,9 +53,7 @@ def write_issues_geojson(result: QAResult, path: str, wkid: Optional[int] = None
     return path
 
 
-# ---------------------------------------------------------------- HTML --
-
-POINT_COLOURS = ["#3a4148", "#2fa6e8", "#6b7a8f", "#8e7cc3"]
+POINT_COLOURS = ["#3a4148", "#1c6d9b", "#6b7a8f", "#7a5fb0"]
 
 
 def _outliers(result: QAResult):
@@ -85,7 +83,8 @@ def _bounds(result: QAResult) -> Optional[Tuple[float, float, float, float]]:
     return min(xs), min(ys), max(xs), max(ys)
 
 
-def _svg_map(result: QAResult, width: int = 760, height: int = 460) -> str:
+def _svg_map(result: QAResult, width: int = 760, height: int = 460, link_rows: bool = True) -> str:
+    """Issue rings link to their table row (#rN) only when that table is on the same page."""
     b = _bounds(result)
     if not b:
         return ""
@@ -107,7 +106,7 @@ def _svg_map(result: QAResult, width: int = 760, height: int = 460) -> str:
     colours, n_pts = {}, 0
     for name, layer in result.layers.items():
         if layer.geometry_type == LINE:
-            colours[name] = "#8fa6b8"
+            colours[name] = "#6f889b"
         elif layer.geometry_type == POLYGON:
             colours[name] = "#8e7cc3"
         else:
@@ -139,14 +138,20 @@ def _svg_map(result: QAResult, width: int = 760, height: int = 460) -> str:
             off_map += 1
             continue
         x, y = tx((i.x, i.y)).split(",")
-        colour = "#d64545" if i.severity == "error" else "#e3a008"
-        title = html.escape(f"{i.layer} #{i.oid}: {i.message}")
-        parts.append(f'<g class="iss" data-row="r{n}"><circle cx="{x}" cy="{y}" r="7" fill="none" '
-                     f'stroke="{colour}" stroke-width="2.2"/><title>{title}</title></g>')
+        colour = "#d64545" if i.severity == "error" else "#b7791f"
+        dash = "" if i.severity == "error" else ' stroke-dasharray="3 2.4"'
+        label = html.escape(f"{i.severity}: {i.layer} #{i.oid}, {i.message}")
+        ring = (f'<circle class="ring" cx="{x}" cy="{y}" r="7" fill="none" stroke="{colour}" '
+                f'stroke-width="2.4"{dash}/>')
+        if link_rows:
+            parts.append(f'<a href="#r{n}" class="iss" aria-label="{label}"><title>{label}</title>'
+                         f'<circle cx="{x}" cy="{y}" r="14" fill="transparent"/>{ring}</a>')
+        else:
+            parts.append(ring)
     parts.append("</svg>")
     leg = "".join(f'<span><i style="background:{c}"></i>{html.escape(n)}</span>' for n, c in legend)
-    leg += ('<span><i class="ring" style="border-color:#d64545"></i>error</span>'
-            '<span><i class="ring" style="border-color:#e3a008"></i>warning</span>')
+    leg += ('<span><i class="ring" style="border-color:#d64545"></i>error (solid ring)</span>'
+            '<span><i class="ring dashed" style="border-color:#b7791f"></i>warning (dashed ring)</span>')
     note = (f'<p class="note">{off_map} issue(s) lie outside the map area '
             '(see <code>outside_extent</code> in the table).</p>') if off_map else ""
     return "".join(parts) + f'<div class="legend">{leg}</div>' + note
@@ -172,16 +177,10 @@ RULE_LABELS = {
 }
 
 _ICONS = {
-    "pin": '<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
     "layers": '<path d="M12 3 2 8.5 12 14l10-5.5z"/><path d="m2 13.5 10 5.5 10-5.5"/>',
     "point": '<circle cx="12" cy="12" r="3.2"/><circle cx="12" cy="12" r="8.5"/>',
     "line": '<path d="M4 18 10 8l4 6 6-9"/><circle cx="4" cy="18" r="1.6"/><circle cx="20" cy="5" r="1.6"/>',
     "polygon": '<path d="M5 7 12 3l7 5-2 11H7z"/>',
-    "download": '<path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/>',
-    "flag": '<path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/>',
-    "check": '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
-    "map": '<path d="m3 6 6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/>',
-    "list": '<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/>',
 }
 
 
@@ -269,124 +268,145 @@ def write_html(result: QAResult, path: str) -> str:
     layer_note = (f'<li><span class="dot error"></span>{len(layer_level)} layer-level check'
                   f'{"s" if len(layer_level) != 1 else ""} failed</li>') if layer_level else ""
 
+    font_url = "https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap"
     doc = f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>QA report · {esc(result.rules_name)}</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="{font_url}" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="{font_url}"></noscript>
 <style>
-:root{{--ink:#282e33;--mute:#5e6266;--soft:#8a8f94;--line:#e8e6e3;--brand:#ee6a24;--brand-d:#c9531a;--peach:#fdeee4;--peach-2:#fff6f0;
---band:#f5f5f4;--sky:#2fa6e8;--blue:#1c6d9b;--ok:#1f9d61;--warn:#e3a008;--err:#d64545;--radius:14px}}
-*{{box-sizing:border-box}}html{{scroll-behavior:smooth}}
+:root{{--ink:#282e33;--mute:#5e6266;--soft:#6b7075;--line:#e8e6e3;--field:#8a8f94;--brand:#1a7f52;--brand-d:#126140;--tint:#e6f3eb;--tint-2:#f2f9f5;
+--band:#f5f5f4;--blue:#1c6d9b;--ok:#1f9d61;--warn:#b7791f;--err:#d64545;--radius:14px}}
+*{{box-sizing:border-box}}
 body{{margin:0;font:400 15px/1.55 Montserrat,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#fff}}
+a[href],button,select,summary,label[for]{{cursor:pointer}}button:disabled{{cursor:not-allowed}}
+:focus-visible{{outline:3px solid var(--brand-d);outline-offset:2px}}
+.skip{{position:absolute;left:12px;top:-60px;background:#fff;color:var(--brand-d);padding:10px 14px;border-radius:8px;font-weight:600;z-index:10}}.skip:focus{{top:10px}}
 .wrap{{max-width:1120px;margin:0 auto;padding:0 28px}}
-nav{{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}}
-nav .wrap{{display:flex;align-items:center;gap:28px;height:64px}}
-.logo{{font-weight:700;font-size:21px;letter-spacing:-.4px;color:var(--ink);text-decoration:none}}.logo span{{color:var(--brand)}}
-nav a.lnk{{color:var(--ink);text-decoration:none;font-weight:500;font-size:14px}}nav a.lnk:hover{{color:var(--brand)}}
-nav .sp{{flex:1}}
-.btn{{display:inline-flex;align-items:center;gap:8px;background:var(--brand);color:#fff;border:0;border-radius:8px;padding:10px 18px;font:600 14px Montserrat,sans-serif;text-decoration:none;cursor:pointer}}
-.btn:hover{{background:var(--brand-d)}}.btn.ghost{{background:#fff;color:var(--brand-d);border:1.5px solid var(--brand)}}.btn.ghost:hover{{background:var(--peach-2)}}
-.hero{{background:var(--peach);padding:44px 0 56px}}
+.top{{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}}
+.top .wrap{{display:flex;align-items:center;gap:28px;height:64px}}
+.logo{{font-weight:700;font-size:21px;letter-spacing:-.4px}}.logo span{{color:var(--brand)}}
+.top a.lnk{{color:var(--ink);text-decoration:none;font-weight:500;font-size:14px;padding:12px 0}}.top a.lnk:hover{{color:var(--brand-d);text-decoration:underline}}
+.sp{{flex:1}}
+.btn{{display:inline-flex;align-items:center;justify-content:center;min-height:44px;background:var(--brand);color:#fff;border:0;border-radius:8px;padding:10px 18px;font:600 14px Montserrat,sans-serif;text-decoration:none}}
+.btn:hover{{background:var(--brand-d)}}.btn:active{{background:#0c4a30}}
+.btn.ghost{{background:#fff;color:var(--brand-d);border:1.5px solid var(--brand)}}.btn.ghost:hover{{background:var(--tint-2)}}.btn.ghost:active{{background:var(--tint)}}
+.hero{{background:var(--tint);padding:44px 0 56px}}
 .hero .wrap{{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}}
-.eyebrow{{display:inline-flex;align-items:center;gap:6px;color:var(--blue);font-weight:600;font-size:14px;margin-bottom:14px}}
+.hero .wrap>*,.grid2>*{{min-width:0}}
+.eyebrow{{color:var(--blue);font-weight:600;font-size:14px;margin:0 0 12px}}
 h1{{font-size:40px;line-height:1.05;letter-spacing:-.8px;margin:0 0 14px;font-weight:700}}
-.lede{{font-size:18px;font-weight:500;color:var(--mute);margin:0 0 24px;max-width:560px}}
-.meta{{font-size:13px;color:var(--mute)}}.meta code{{font-size:12px;background:#ffffffaa;padding:1px 6px;border-radius:4px}}
+.lede{{font-size:18px;font-weight:500;color:var(--mute);margin:0 0 20px;max-width:560px}}
+.meta{{font-size:13px;color:var(--mute);margin:0}}.meta code{{font-size:12px;background:#fff;padding:1px 6px;border-radius:4px;word-break:break-all}}
 .actions{{display:flex;gap:10px;margin:22px 0 0;flex-wrap:wrap}}
-.rcard{{background:#fff;border-radius:var(--radius);box-shadow:0 18px 40px -18px #a0522d40,0 2px 6px #0000000d;padding:22px 24px}}
-.kicker{{font-size:11px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--mute)}}
-.rcard h2{{font-size:22px;margin:4px 0 14px;letter-spacing:-.3px}}
+.rcard{{background:#fff;border-radius:var(--radius);box-shadow:0 18px 40px -18px #14533740,0 2px 6px #0000000d;padding:22px 24px}}
+.label{{font-size:13px;font-weight:600;color:var(--mute);margin:0}}
+.rcard h2{{font-size:22px;margin:2px 0 14px;letter-spacing:-.3px}}
 .tally{{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:7px;font-size:14px;font-weight:600}}
-.dot{{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;vertical-align:1px}}
+.dot{{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px;vertical-align:0}}
 .dot.ok{{background:var(--ok)}}.dot.warning{{background:var(--warn)}}.dot.error{{background:var(--err)}}
 .flag{{border-radius:10px;padding:12px 14px;font-size:13px}}.flag.fail{{background:#fdecec;color:#9b2c2c}}.flag.warn{{background:#fff6e0;color:#8a5a00}}.flag.pass{{background:#e7f6ee;color:#17603f}}
-.flag .kicker{{color:inherit;display:flex;gap:6px;align-items:center}}.flag ul{{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:3px}}.flag li.more{{opacity:.75}}
-section.band{{background:var(--band);padding:56px 0}}section.plain{{padding:56px 0}}
-.shead{{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:26px}}
-.shead h2{{font-size:30px;letter-spacing:-.5px;margin:0 0 6px}}.shead p{{margin:0;color:var(--mute);font-weight:500}}
+.flag .label{{color:inherit}}.flag ul{{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:3px}}
+section{{padding:56px 0}}section.band{{background:var(--band)}}
+.shead{{margin-bottom:26px}}.shead h2{{font-size:30px;letter-spacing:-.5px;margin:0 0 6px}}.shead p{{margin:0;color:var(--mute);font-weight:500}}
 .grid2{{display:grid;grid-template-columns:1.3fr 1fr;gap:20px;align-items:start}}
 .card{{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px}}
-.card h3,.lcard h3{{margin:0;font-size:17px}}
-.maphead{{display:flex;align-items:center;gap:10px;margin-bottom:12px}}.maphead .licon{{width:36px;height:36px}}
-svg{{display:block}}.mapsvg svg{{width:100%;height:auto;border-radius:10px}}.iss{{cursor:pointer}}
+.card h3,.lcard h3{{margin:0;font-size:17px}}.card h3{{margin-bottom:12px}}
+svg{{display:block}}.mapsvg svg{{width:100%;height:auto;border-radius:10px}}
+.iss:hover .ring,.iss:focus-visible .ring{{stroke-width:4}}
 .legend{{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px;font-size:12px;color:var(--mute);font-weight:500}}
-.legend i{{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}}.legend i.ring{{background:none;border:2px solid}}
+.legend i{{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}}.legend i.ring{{background:none;border:2px solid}}.legend i.dashed{{border-style:dashed}}
 .note{{margin:8px 0 0;font-size:12px;color:#8a5a00;font-weight:500}}
 .lcards{{display:grid;gap:14px}}
 .lcard{{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;display:grid;grid-template-columns:44px 1fr;column-gap:14px}}
 .lcard>*:not(.licon){{grid-column:2}}
-.licon{{grid-row:span 4;width:44px;height:44px;border-radius:10px;background:var(--peach);color:var(--brand-d);display:grid;place-items:center}}
+.licon{{grid-row:span 4;width:44px;height:44px;border-radius:10px;background:var(--tint);color:var(--brand-d);display:grid;place-items:center}}
 .lmeta{{margin:2px 0 8px;font-size:13px;color:var(--mute)}}.lmeta b{{color:var(--ink)}}
-.bar{{height:6px;background:#f0eeec;border-radius:6px;overflow:hidden;margin-bottom:10px}}.bar span{{display:block;height:100%;background:var(--ok);border-radius:6px}}
+.bar{{height:6px;background:#e3e1de;border-radius:6px;overflow:hidden;margin-bottom:10px}}.bar span{{display:block;height:100%;background:var(--ok)}}
 .chips{{display:flex;flex-wrap:wrap;gap:6px}}
 .chip{{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:500;color:var(--mute)}}.chip b{{color:var(--ink)}}
-.okchip{{font-size:12px;color:var(--ok);font-weight:600}}
-.seg{{display:inline-flex;background:#ecebea;border-radius:10px;padding:4px;gap:2px}}
-.seg button{{border:0;background:none;font:500 14px Montserrat,sans-serif;color:var(--mute);padding:7px 16px;border-radius:7px;cursor:pointer}}
-.seg button.on{{background:#fff;color:var(--brand-d);font-weight:600;box-shadow:0 1px 3px #0000001a}}
-.filters{{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}}
-select,input{{font:500 14px Montserrat,sans-serif;color:var(--ink);padding:9px 12px;border:1px solid #d9d6d2;border-radius:8px;background:#fff}}
-input{{min-width:220px}}select:focus,input:focus{{outline:2px solid var(--brand);outline-offset:1px}}
+.okchip{{font-size:12px;color:var(--brand-d);font-weight:600}}
+.filters{{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin-bottom:14px}}
+.field{{display:grid;gap:4px;font-size:12px;font-weight:600;color:var(--mute)}}
+.seg{{display:inline-flex;background:#ecebea;border-radius:10px;padding:3px;gap:2px}}
+.seg button{{min-height:40px;border:0;background:none;font:500 14px Montserrat,sans-serif;color:var(--mute);padding:6px 16px;border-radius:7px}}
+.seg button:hover{{color:var(--ink);background:#f6f5f4}}
+.seg button[aria-pressed=true]{{background:#fff;color:var(--brand-d);font-weight:700;box-shadow:inset 0 -2px 0 var(--brand)}}
+select,input{{min-height:44px;font:500 14px Montserrat,sans-serif;color:var(--ink);padding:9px 12px;border:1px solid var(--field);border-radius:8px;background:#fff}}
+select:hover,input:hover{{border-color:var(--ink)}}input{{min-width:220px}}
 .tablecard{{padding:6px 0 0;overflow:hidden}}.scroll{{max-height:560px;overflow:auto}}
 table{{width:100%;border-collapse:collapse;font-size:13.5px}}
 th,td{{text-align:left;padding:11px 16px;border-bottom:1px solid var(--line);vertical-align:top}}
-th{{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);position:sticky;top:0;background:#fff}}
-td.num{{text-align:right;white-space:nowrap}}.mono{{font-variant-numeric:tabular-nums;font-size:12.5px;color:var(--mute)}}
+th{{font-size:12px;font-weight:600;color:var(--mute);position:sticky;top:0;background:#fff}}
+td.num,th.num{{text-align:right;white-space:nowrap}}.mono{{font-variant-numeric:tabular-nums;font-size:12.5px;color:var(--mute)}}
 .mute{{color:var(--soft);font-weight:500}}.code{{display:block;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;color:var(--soft)}}
-tr.hl td{{background:var(--peach-2)}}tbody tr:hover td{{background:#fafaf9}}
+tr.hl td{{background:#fff6e0}}tbody tr:hover td{{background:#fafaf9}}
+.linkbtn{{background:none;border:0;padding:10px 4px;font:600 13.5px Montserrat,sans-serif;color:var(--brand-d);text-decoration:underline}}
 footer{{padding:28px 0 40px;color:var(--mute);font-size:13px;border-top:1px solid var(--line)}}footer a{{color:var(--blue)}}
-@media (max-width:900px){{.hero .wrap,.grid2{{grid-template-columns:1fr}}h1{{font-size:32px}}nav a.lnk{{display:none}}}}
+@media (max-width:900px){{.hero .wrap,.grid2{{grid-template-columns:1fr}}h1{{font-size:31px}}.top a.lnk{{display:none}}.wrap{{padding:0 18px}}input{{min-width:0;width:100%}}.field.q{{flex:1 1 100%}}}}
+@media (max-width:420px){{.logo{{font-size:18px}}.top .wrap{{gap:12px}}.top .btn{{padding:9px 12px;font-size:13px}}}}
 </style></head><body>
-<nav><div class="wrap"><a class="logo" href="../">geodata<span>qa</span></a>
-<a class="lnk" href="#map">Map</a><a class="lnk" href="#layers">Layers</a><a class="lnk" href="#issues">All issues</a>
-<span class="sp"></span><a class="btn" href="qa_report.csv" download>{_icon('download', 16)}Download CSV</a></div></nav>
+<a class="skip" href="#issues">Skip to the issue list</a>
+<header class="top"><div class="wrap"><span class="logo">geodata<span>qa</span></span>
+<nav aria-label="Report sections" style="display:flex;gap:28px"><a class="lnk" href="#map">Map</a><a class="lnk" href="#layers">Layers</a><a class="lnk" href="#issues">All issues</a></nav>
+<span class="sp"></span><a class="btn" href="qa_report.csv" download>Download CSV</a></div></header>
 
-<header class="hero"><div class="wrap"><div>
-<div class="eyebrow">{_icon('pin', 16)}{esc(result.rules_name)}</div>
+<main>
+<div class="hero"><div class="wrap"><div>
+<p class="eyebrow">{esc(result.rules_name)}</p>
 <h1>{esc(headline)}</h1>
 <p class="lede">{total_feats:,} features checked against {len(result.feature_counts)} layer rule sets. Every issue below has a location, a reason and the feature ID to fix.</p>
-<div class="meta">Source <code>{esc(result.source or '—')}</code> · Run {esc(result.run_at)}{esc(crs_txt)}</div>
-<div class="actions"><a class="btn" href="#issues">{_icon('list', 16)}Review the issues</a><a class="btn ghost" href="#map">{_icon('map', 16)}See them on the map</a></div>
+<p class="meta">Source <code>{esc(result.source or 'not given')}</code> · Run {esc(result.run_at)}{esc(crs_txt)}</p>
+<div class="actions"><a class="btn" href="#issues">Review the issues</a><a class="btn ghost" href="#map">See them on the map</a></div>
 </div>
 <aside class="rcard" aria-label="Summary">
-<div class="kicker">QA report</div><h2>{total_feats:,} features checked</h2>
+<p class="label">QA report</p><h2>{total_feats:,} features checked</h2>
 <ul class="tally"><li><span class="dot ok"></span>{clean:,} clean, no issues</li>
 <li><span class="dot warning"></span>{feat_warn:,} with warnings only</li>
 <li><span class="dot error"></span>{feat_err:,} with errors</li>{layer_note}</ul>
-<div class="flag {status_cls}"><div class="kicker">{_icon('flag' if result.errors else 'check', 14)}{esc(status_txt)}</div>
+<div class="flag {status_cls}"><p class="label">{esc(status_txt)}</p>
 {('<ul>' + ''.join(flag_lines) + '</ul>') if flag_lines else ''}</div>
-<p class="meta" style="margin:12px 0 0">{result.errors} errors · {result.warnings} warnings</p>
-</aside></div></header>
+<p class="meta" style="margin-top:12px">{result.errors} errors · {result.warnings} warnings</p>
+</aside></div></div>
 
 <section class="band" id="map"><div class="wrap">
-<div class="shead"><div><h2>Where the issues are</h2><p>Click a ring to jump to that issue. Red rings are errors, amber rings are warnings.</p></div></div>
+<div class="shead"><h2>Where the issues are</h2><p>Select a ring to jump to its row. Solid red rings are errors, dashed amber rings are warnings.</p></div>
 <div class="grid2">
-<div class="card"><div class="maphead"><div class="licon">{_icon('map', 18)}</div><h3>Issue map</h3></div><div class="mapsvg">{_svg_map(result)}</div></div>
+<div class="card"><h3>Issue map</h3><div class="mapsvg">{_svg_map(result)}</div></div>
 <div class="lcards" id="layers">{''.join(layer_cards)}</div>
 </div></div></section>
 
-<section class="plain" id="issues"><div class="wrap">
-<div class="shead"><div><h2>All issues ({len(result.issues)})</h2><p>Filter by severity, layer or rule, or search the messages.</p></div></div>
-<div class="filters"><div class="seg" role="group" aria-label="Severity">
-<button class="on" data-v="">All</button><button data-v="error">Errors</button><button data-v="warning">Warnings</button></div>
-<select id="fl" aria-label="Layer"><option value="">All layers</option>{layers_opts}</select>
-<select id="fr" aria-label="Rule"><option value="">All rules</option>{rules_opts}</select>
-<input id="fq" placeholder="Search messages…" aria-label="Search"></div>
-<div class="card tablecard"><div class="scroll"><table><thead><tr><th>Severity</th><th>Feature</th><th>Rule</th><th>What is wrong</th><th class=num>X, Y</th></tr></thead>
-<tbody id="tb">{''.join(rows_issue) or '<tr><td colspan=5>No issues found.</td></tr>'}</tbody></table></div></div>
+<section id="issues" tabindex="-1"><div class="wrap">
+<div class="shead"><h2>All issues ({len(result.issues)})</h2><p>Filter by severity, layer or rule, or search the messages.</p></div>
+<div class="filters">
+<div class="field">Severity<div class="seg" role="group" aria-label="Severity">
+<button type="button" aria-pressed="true" data-v="">All</button><button type="button" aria-pressed="false" data-v="error">Errors</button><button type="button" aria-pressed="false" data-v="warning">Warnings</button></div></div>
+<label class="field" for="fl">Layer<select id="fl"><option value="">All layers</option>{layers_opts}</select></label>
+<label class="field" for="fr">Rule<select id="fr"><option value="">All rules</option>{rules_opts}</select></label>
+<label class="field q" for="fq">Search<input id="fq" type="search" placeholder="e.g. TG-00032"></label>
+</div>
+<div class="card tablecard"><div class="scroll"><table><thead><tr><th scope="col">Severity</th><th scope="col">Feature</th><th scope="col">Rule</th><th scope="col">What is wrong</th><th scope="col" class="num">X, Y</th></tr></thead>
+<tbody id="tb">{''.join(rows_issue) or '<tr><td colspan=5>No issues found. Every feature passed the rules in this run.</td></tr>'}
+<tr id="nomatch" hidden><td colspan="5">No issues match these filters. <button type="button" class="linkbtn" id="clear">Clear filters</button></td></tr></tbody></table></div></div>
 </div></section>
+</main>
 
-<footer><div class="wrap">Generated by <a href="https://github.com/knlathifah/geodata-qa-toolbox">GeoData QA Toolbox</a> in {result.seconds}s. Also available as CSV, JSON and GeoJSON in the same folder. <span class="meta">Status: {status_cls.upper()}</span></div></footer>
+<footer><div class="wrap">Generated by <a href="https://github.com/knlathifah/geodata-qa-toolbox">GeoData QA Toolbox</a> in {result.seconds}s. The same issues are in the CSV, JSON and GeoJSON files next to this report. <span class="meta">Status: {status_cls.upper()}</span></div></footer>
 <script>
 const $=id=>document.getElementById(id);let sev='';
-function f(){{const l=$('fl').value,r=$('fr').value,q=$('fq').value.toLowerCase();
+const segs=document.querySelectorAll('.seg button');
+function f(){{const l=$('fl').value,r=$('fr').value,q=$('fq').value.toLowerCase();let shown=0;
 for(const tr of $('tb').rows){{if(!tr.dataset.sev)continue;
-tr.hidden=(sev&&tr.dataset.sev!==sev)||(l&&tr.dataset.layer!==l)||(r&&tr.dataset.rule!==r)||(q&&!tr.textContent.toLowerCase().includes(q));}}}}
-document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{{document.querySelectorAll('.seg button').forEach(x=>x.classList.remove('on'));b.classList.add('on');sev=b.dataset.v;f();}});
+tr.hidden=(sev&&tr.dataset.sev!==sev)||(l&&tr.dataset.layer!==l)||(r&&tr.dataset.rule!==r)||(q&&!tr.textContent.toLowerCase().includes(q));if(!tr.hidden)shown++;}}
+const nm=$('nomatch');if(nm)nm.hidden=shown>0||!document.querySelector('#tb tr[data-sev]');}}
+function setSev(v){{sev=v;segs.forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.v===v)));f();}}
+segs.forEach(b=>b.onclick=()=>setSev(b.dataset.v));
 ['fl','fr'].forEach(i=>$(i).onchange=f);$('fq').oninput=f;
-document.querySelectorAll('.iss').forEach(g=>g.onclick=()=>{{const tr=$(g.dataset.row);if(!tr)return;
-document.querySelectorAll('tr.hl').forEach(t=>t.classList.remove('hl'));tr.hidden=false;tr.classList.add('hl');tr.scrollIntoView({{block:'center',behavior:'smooth'}});}});
+$('clear').onclick=()=>{{$('fl').value='';$('fr').value='';$('fq').value='';setSev('');}};
+function show(){{const tr=document.getElementById(location.hash.slice(1));if(!tr||!tr.dataset.sev)return;
+if(tr.hidden){{$('fl').value='';$('fr').value='';$('fq').value='';setSev('');}}
+document.querySelectorAll('tr.hl').forEach(t=>t.classList.remove('hl'));tr.classList.add('hl');tr.scrollIntoView({{block:'center'}});}}
+window.addEventListener('hashchange',show);show();
 </script></body></html>"""
     with open(path, "w", encoding="utf-8") as fh:
         fh.write(doc)

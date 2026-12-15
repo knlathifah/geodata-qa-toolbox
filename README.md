@@ -186,9 +186,3 @@ docs/                      demo report and screenshots
 - Values in coded-value domains are compared as stored codes, not as descriptions.
 - Connectivity checks line **ends** against target points and vertices, not against the interior of target segments.
 - All features are read into memory. That is fine up to a few hundred thousand features per layer. For larger data, run it per feature dataset or per area.
-
----
-
-Built by **Khadijah Nurul Lathifah** · [Portfolio](https://app.notion.com/p/Khadijah-Nurul-Lathifah-3f0908f04b8b803db148daf4bdb26562) · [LinkedIn](https://www.linkedin.com/in/khadijahnurul/)
-
-This is a personal project. It is not an Esri product, and the demo network is synthetic. MIT licence.

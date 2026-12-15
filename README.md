@@ -21,13 +21,13 @@ The checks are plain Python and do not depend on arcpy, so the same rules also r
 
 The demo data is a **fictional 20 kV distribution network near Yogyakarta, Indonesia**, with 103 poles, 16 transformers and 25 medium-voltage line segments in UTM 49S (EPSG:32749). Twenty errors were planted in it on purpose. The toolbox finds all 20 and flags nothing else, and the test suite checks this on every commit.
 
-![QA report overview: result, counts, map of issues and issues by layer](docs/images/report_overview.png)
+![QA report: headline, summary card with clean / warning / error counts and the first errors](docs/images/report_overview.png)
 
-Click a ring on the map to jump to that row in the issue table. You can filter the table by severity, layer and rule:
+Further down, the report has a map of the issues and a card per layer. Click a ring on the map to jump to that row in the issue table. You can filter the table by severity, layer and rule:
 
 ![Issue table filtered to errors](docs/images/report_issues.png)
 
-▶ **[Open the full interactive report](https://knlathifah.github.io/geodata-qa-toolbox/demo/qa_report.html)**
+▶ **[Open the full interactive report](https://knlathifah.github.io/geodata-qa-toolbox/demo/qa_report.html)** · [Project page](https://knlathifah.github.io/geodata-qa-toolbox/)
 
 ### What was planted, and what the toolbox reported
 
@@ -175,7 +175,8 @@ geoqa/
   template.py              starter rules from existing layers
   backends/arcpy_backend.py    read feature classes, write the error feature class
   backends/geojson_backend.py  read GeoJSON (CLI, CI)
-examples/                  demo data generator, data, rules, expected issues
+examples/                  demo data generator, data, rules, expected issues,
+                           build_site.py (rebuilds the GitHub Pages site in docs/)
 tests/                     pytest suite and the arcpy stand-in
 docs/                      demo report and screenshots
 ```
